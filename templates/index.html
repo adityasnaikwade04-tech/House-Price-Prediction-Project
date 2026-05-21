@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>House Price Predictor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2a4365;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        form label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #334e68;
+        }
+
+        form input[type="text"],
+        form select {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 15px;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            background-color: #f7fafc;
+            transition: all 0.3s ease;
+        }
+
+        form input[type="text"]:focus,
+        form select:focus {
+            background-color: #ffffff;
+            border-color: #3182ce;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(66, 153, 225, 0.3);
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            margin-top: 30px;
+            padding: 14px;
+            background-color: #3182ce;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #2b6cb0;
+        }
+
+        h3 {
+            text-align: center;
+            color: #38a169;
+            margin-top: 30px;
+            font-size: 20px;
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 25px 20px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>🏠 House Price Predictor</h2>
+        <form method="POST" action="/predict">
+            <label for="area">Area (sqft)</label>
+            <input type="text" name="area" id="area" placeholder="Enter area in sqft">
+
+            <label for="bedrooms">Bedrooms</label>
+            <input type="text" name="bedrooms" id="bedrooms" placeholder="Number of bedrooms">
+
+            <label for="bath">Bathrooms</label>
+            <input type="text" name="bath" id="bath" placeholder="Number of bathrooms">
+
+            <label for="balcony">Balcony</label>
+            <input type="text" name="balcony" id="balcony" placeholder="Number of balconies">
+
+            <label for="location">Distance from City Center</label>
+            <select name="location" id="location">
+                <option value="">Select Distance</option>
+                <option value="less_than_10">Less than 10 km</option>
+                <option value="10_to_25">10-25 km</option>
+                <option value="more_than_25">More than 25 km</option>
+            </select>
+
+            <label for="area_type">Area Type</label>
+            <select name="area_type" id="area_type">
+                <option value="">Select Area Type</option>
+                <option value="Super built-up Area">Super built-up Area</option>
+                <option value="Built-up Area">Built-up Area</option>
+                <option value="Plot Area">Plot Area</option>
+                <option value="Carpet Area">Carpet Area</option>
+            </select>
+
+            <label for="availability">Availability</label>
+            <select name="availability" id="availability">
+                <option value="">Select Availability</option>
+                <option value="Ready To Move">Ready To Move</option>
+                <option value="Under Construction">Under Construction</option>
+                <option value="Immediate Possession">Immediate Possession</option>
+            </select>
+
+            <label for="material_furnish">Material & Furnish State</label>
+            <select name="material_furnish" id="material_furnish">
+                <option value="">Select Quality</option>
+                <option value="good_fully">Good material + Fully furnished</option>
+                <option value="medium_semi">Medium material + Semi furnished</option>
+                <option value="basic_unfurnished">Basic material + Unfurnished</option>
+            </select>
+
+            <input type="submit" value="Predict">
+        </form>
+        <h3>{{ prediction_text }}</h3>
+    </div>
+</body>
+</html>
